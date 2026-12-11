@@ -8,6 +8,7 @@ When hosted on GitHub Pages:
 - **Baba Wholesale**: [https://lovekush-manjhi05.github.io/client-showcase/baba-wholesale/](https://lovekush-manjhi05.github.io/client-showcase/baba-wholesale/)
 - **Sheetal Handloom**: [https://lovekush-manjhi05.github.io/client-showcase/sheetal-handloom/](https://lovekush-manjhi05.github.io/client-showcase/sheetal-handloom/)
 - **Shriji Gypsum & PVC Hub**: [https://lovekush-manjhi05.github.io/client-showcase/shriji-gypsum/](https://lovekush-manjhi05.github.io/client-showcase/shriji-gypsum/)
+- **Royal Glass Studio**: [https://lovekush-manjhi05.github.io/client-showcase/royal-glass-studio/](https://lovekush-manjhi05.github.io/client-showcase/royal-glass-studio/)
 
 ---
 

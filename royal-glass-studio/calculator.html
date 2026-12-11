@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Thickness &amp; Price Calculator | Royal Glass Studio Indore</title>
+<meta name="description" content="Calculate recommended glass thickness (10mm, 12mm toughened, fluted, mirrors) and get instant price estimates in Indore for partitions, railings, shower cubicles and table tops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --sand-bg: #f9f7f2;
+  --sand-card: rgba(255, 255, 255, 0.88);
+  --sand-card-solid: #ffffff;
+  --sand-tone: #ece6da;
+  --sand-soft: #fbf9f5;
+  --forest: #143e35;
+  --forest-dark: #0b2620;
+  --forest-light: #e8f1ec;
+  --forest-glow: rgba(20, 62, 53, 0.08);
+  --ink: #111514;
+  --ink-body: #2b332f;
+  --mute: #5f6b64;
+  --line: #ddd5c7;
+  --line-soft: #ebe5db;
+  --gold: #b38842;
+  --gold-soft: #faf4e8;
+  --gold-glow: rgba(179, 136, 66, 0.22);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--sand-bg);
+  background-image: 
+    linear-gradient(to right, rgba(20, 62, 53, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 62, 53, 0.042) 1px, transparent 1px);
+  background-size: 34px 34px;
+  background-position: 0 0;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 74px;
+}
+
+@media (min-width: 900px) {
+  body { 
+    font-size: 15px;
+    padding-bottom: 0; 
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.w {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+@media (min-width: 768px) {
+  .w { padding: 0 28px; }
+}
+
+@media (min-width: 1024px) {
+  .w { padding: 0 38px; }
+}
+
+.serif {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.brand-hl {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--sand-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 10px 32px rgba(18, 61, 51, 0.05), 0 1px 3px rgba(0,0,0,0.02);
+  transition: all .25s ease;
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(249, 247, 242, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  height: 66px;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  header { height: 76px; }
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-cuboid {
+  width: 28px;
+  height: 30px;
+  color: var(--forest);
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--mute);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (min-width: 900px) {
+  .brand-name { font-size: 16px; }
+  .brand-sub { font-size: 11px; }
+}
+
+nav.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+nav.desktop-nav a:hover,
+nav.desktop-nav a.active {
+  color: var(--forest);
+}
+
+.btn-header-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--forest);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+
+.btn-header-quote:hover {
+  background: var(--forest-dark);
+}
+
+@media (min-width: 900px) {
+  nav.desktop-nav { display: flex; }
+}
+
+.btn-hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px;
+  cursor: pointer;
+}
+
+.btn-hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+@media (min-width: 900px) {
+  .btn-hamburger { display: none; }
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 66px;
+  left: 0;
+  right: 0;
+  background: rgba(249, 247, 242, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 20px 28px;
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  z-index: 99;
+}
+
+.mobile-nav-drawer.open {
+  display: flex;
+}
+
+.mobile-nav-drawer a {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* ==========================================================
+   PAGE HERO
+   ========================================================== */
+.page-hero {
+  padding: 32px 0 24px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .page-hero { padding: 48px 0 32px; }
+}
+
+.page-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.page-title {
+  font-size: clamp(32px, 6vw, 50px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.page-sub {
+  color: var(--ink-body);
+  font-size: 15px;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ==========================================================
+   CALCULATOR LAYOUT
+   ========================================================== */
+.calc-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 960px) {
+  .calc-container {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+}
+
+.calc-box {
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .calc-box { padding: 32px; }
+}
+
+.calc-step-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calc-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+/* App Grid */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+@media (min-width: 600px) {
+  .app-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+.app-btn {
+  background: var(--sand-bg);
+  border: 1.5px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s ease;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-btn:hover {
+  border-color: var(--forest);
+  background: #fff;
+}
+
+.app-btn.active {
+  border-color: var(--forest);
+  background: var(--forest-light);
+  color: var(--forest-dark);
+}
+
+.app-icon {
+  font-size: 22px;
+}
+
+.app-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.app-btn.active .app-label {
+  color: var(--forest);
+}
+
+/* Dimensions Input Row */
+.dim-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.input-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .2s ease;
+}
+
+.input-field:focus {
+  border-color: var(--forest);
+}
+
+.input-unit-tag {
+  position: absolute;
+  right: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+}
+
+/* Dropdown styling */
+.select-field {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color .2s ease;
+}
+
+.select-field:focus {
+  border-color: var(--forest);
+}
+
+/* Unit Toggle */
+.unit-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.unit-pills {
+  display: flex;
+  background: var(--sand-bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.unit-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.unit-btn.active {
+  background: var(--forest);
+  color: #fff;
+}
+
+/* ==========================================================
+   RESULTS CARD (RIGHT COLUMN)
+   ========================================================== */
+.results-box {
+  padding: 26px 22px;
+  position: sticky;
+  top: 92px;
+  border: 2px solid var(--forest);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.res-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.res-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.res-big-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 4px 0 0;
+  line-height: 1.2;
+}
+
+.res-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13.5px;
+}
+
+.res-stat-label {
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.res-stat-val {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.res-price-banner {
+  background: var(--forest-light);
+  border: 1px solid rgba(20, 62, 53, 0.2);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.res-price-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--forest);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.res-price-amount {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--forest-dark);
+  line-height: 1.1;
+}
+
+.res-price-sub {
+  font-size: 11.5px;
+  color: var(--mute);
+  margin-top: 4px;
+}
+
+.btn-send-calc-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--forest);
+  color: #fff;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  transition: all .2s ease;
+  box-shadow: 0 4px 16px rgba(20, 62, 53, 0.2);
+}
+
+.btn-send-calc-wa:hover {
+  background: var(--forest-dark);
+  transform: translateY(-2px);
+}
+
+.calc-note-box {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--mute);
+  line-height: 1.5;
+  background: var(--sand-bg);
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+/* ==========================================================
+   EDUCATIONAL THICKNESS GUIDE TABLE
+   ========================================================== */
+.guide-section {
+  padding: 32px 0 54px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.guide-table th {
+  background: var(--forest);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: .04em;
+  font-size: 12.5px;
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.badge-thickness {
+  display: inline-block;
+  background: var(--forest-light);
+  color: var(--forest-dark);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+/* ==========================================================
+   FOOTER (Clean, Symmetrical, Perfectly Aligned for Mobile & Desktop)
+   ========================================================== */
+footer {
+  background: #ffffff;
+  border-top: 1px solid var(--line);
+  padding: 44px 0 108px; /* Extra bottom padding so mobile sticky CTA never overlaps text */
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+@media (min-width: 900px) {
+  footer {
+    padding: 50px 0 46px; /* Desktop standard padding */
+  }
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+
+.footer-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.footer-brand-logo .logo-cuboid {
+  width: 24px;
+  height: 27px;
+  color: var(--forest);
+}
+
+.footer-brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+
+.footer-brand-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+/* Centered, balanced, clean wrapping nav */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  max-width: 760px;
+  margin: 4px 0;
+}
+
+.footer-link {
+  color: var(--forest);
+  font-weight: 600;
+  font-size: 13px;
+  transition: color .2s ease;
+  white-space: nowrap;
+}
+
+.footer-link:hover {
+  color: var(--gold);
+}
+
+.footer-divider {
+  width: 100%;
+  max-width: 760px;
+  height: 1px;
+  background: var(--line-soft);
+}
+
+.footer-meta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--mute);
+  line-height: 1.5;
+  width: 100%;
+  max-width: 760px;
+}
+
+@media (min-width: 768px) {
+  .footer-meta-row {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.footer-address-text {
+  color: var(--mute);
+}
+
+.footer-copyright-text {
+  color: var(--mute);
+  font-size: 12px;
+}
+
+/* Mobile Sticky Bar */
+.mobile-sticky-bar {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding: 9px 14px;
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .mobile-sticky-bar { display: none; }
+}
+
+.mob-action {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--sand-bg);
+}
+
+.mob-action.wa {
+  flex: 1.35;
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #ffffff;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="w header-row">
+    
+    <a href="index.html" class="brand-wrap">
+      <svg class="logo-cuboid" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2L30 9.5V26.5L16 34L2 26.5V9.5L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M16 2V34M2 9.5L16 17.5L30 9.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">ROYAL GLASS STUDIO</span>
+        <span class="brand-sub">GLASS &amp; MIRROR FABRICATORS · INDORE</span>
+      </div>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="calculator.html" class="active">Pricing Calculator</a>
+      <a href="contact.html">Contact Us</a>
+      <a class="btn-header-quote" href="https://wa.me/919876543210?text=Hi%20Royal%20Glass%20Studio%2C%20I%20need%20a%20quote%20for%20glass%20work." target="_blank" rel="noopener">
+        <span>Get a Quote</span> <span>↗</span>
+      </a>
+    </nav>
+
+    <button class="btn-hamburger" id="hamburger-toggle" aria-label="Open Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-nav-drawer" id="mobile-drawer">
+  <a href="index.html" onclick="closeDrawer()">Home</a>
+  <a href="index.html#services" onclick="closeDrawer()">What We Fabricate</a>
+  <a href="calculator.html" onclick="closeDrawer()">Pricing &amp; Thickness Calculator</a>
+  <a href="contact.html" onclick="closeDrawer()">Contact Us &amp; Workshop Details</a>
+  <div style="margin-top:8px;padding:12px;background:var(--forest-light);border-radius:8px;font-size:13px;color:var(--forest-dark);">
+    <strong>42, AB Road, Scheme 54</strong><br>
+    Vijay Nagar, Indore 452010 (M.P.) · Phone: <strong>098765 43210</strong>
+  </div>
+</div>
+
+<main>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="w">
+      <div class="page-tag">INSTANT ESTIMATE TOOL</div>
+      <h1 class="page-title serif">
+        Glass Thickness &amp; <span class="brand-hl">Pricing Calculator.</span>
+      </h1>
+      <p class="page-sub">
+        Select your project application, enter approximate dimensions, and get recommended glass specifications with factory-direct pricing for Indore.
+      </p>
+    </div>
+  </section>
+
+  <!-- Calculator Tool -->
+  <div class="w">
+    <div class="calc-container">
+      
+      <!-- Left Inputs -->
+      <div class="glass-card calc-box">
+        
+        <!-- Step 1: Select Application -->
+        <div class="calc-step-title">
+          <span class="calc-step-num">1</span>
+          <span>Select Application</span>
+        </div>
+
+        <div class="app-grid">
+          <button class="app-btn active" data-app="partition" onclick="selectApp(this, 'partition')">
+            <span class="app-icon">🏢</span>
+            <span class="app-label">Office Partition</span>
+          </button>
+          <button class="app-btn" data-app="shower" onclick="selectApp(this, 'shower')">
+            <span class="app-icon">🚿</span>
+            <span class="app-label">Shower Enclosure</span>
+          </button>
+          <button class="app-btn" data-app="railing" onclick="selectApp(this, 'railing')">
+            <span class="app-icon">🛡️</span>
+            <span class="app-label">Balcony Railing</span>
+          </button>
+          <button class="app-btn" data-app="mirror" onclick="selectApp(this, 'mirror')">
+            <span class="app-icon">🪞</span>
+            <span class="app-label">Wall / LED Mirror</span>
+          </button>
+          <button class="app-btn" data-app="tabletop" onclick="selectApp(this, 'tabletop')">
+            <span class="app-icon">☕</span>
+            <span class="app-label">Table Top Glass</span>
+          </button>
+          <button class="app-btn" data-app="window" onclick="selectApp(this, 'window')">
+            <span class="app-icon">🪟</span>
+            <span class="app-label">Window Glazing</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Dimensions -->
+        <div class="calc-step-title">
+          <span class="calc-step-num">2</span>
+          <span>Enter Dimensions</span>
+        </div>
+
+        <div class="unit-toggle-row">
+          <span style="font-size:12.5px;color:var(--mute);font-weight:600;">Measurement Unit:</span>
+          <div class="unit-pills">
+            <button class="unit-btn active" id="unit-ft" onclick="setUnit('ft')">Feet</button>
+            <button class="unit-btn" id="unit-in" onclick="setUnit('in')">Inches</button>
+            <button class="unit-btn" id="unit-mm" onclick="setUnit('mm')">MM</button>
+          </div>
+        </div>
+
+        <div class="dim-inputs-grid">
+          <div class="input-group">
+            <label class="input-label" id="label-w">Width (Feet)</label>
+            <div class="input-field-wrap">
+              <input type="number" id="dim-w" class="input-field" value="7" min="0.5" step="0.5" oninput="calculate()">
+              <span class="input-unit-tag" id="tag-w">ft</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label" id="label-h">Height (Feet)</label>
+            <div class="input-field-wrap">
+              <input type="number" id="dim-h" class="input-field" value="4" min="0.5" step="0.5" oninput="calculate()">
+              <span class="input-unit-tag" id="tag-h">ft</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Glass Brand & Type -->
+        <div class="calc-step-title">
+          <span class="calc-step-num">3</span>
+          <span>Glass Brand &amp; Texture</span>
+        </div>
+
+        <div class="dim-inputs-grid">
+          <div class="input-group">
+            <label class="input-label">Authorized Glass Brand</label>
+            <select id="glass-brand" class="select-field" onchange="calculate()">
+              <option value="modiguard">Modiguard (Official Dealer)</option>
+              <option value="saintgobain">Saint-Gobain Glass</option>
+              <option value="ais">AIS Glass Certified</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Glass Finish</label>
+            <select id="glass-finish" class="select-field" onchange="calculate()">
+              <option value="clear">Clear Toughened</option>
+              <option value="fluted">Fluted / Reeded (Ribbed)</option>
+              <option value="frosted">Frosted / Acid Etched</option>
+              <option value="tinted">Tinted Grey / Bronze</option>
+              <option value="extrawhite">Ultra-Clear (Starphire)</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Results Card -->
+      <div class="glass-card results-box">
+        
+        <div class="res-header">
+          <div class="res-tag">RECOMMENDED SPECIFICATION</div>
+          <div class="res-big-title" id="res-thickness">12mm Toughened</div>
+        </div>
+
+        <div class="res-stat-row">
+          <span class="res-stat-label">Application:</span>
+          <span class="res-stat-val" id="res-app-name">Office Partition</span>
+        </div>
+        <div class="res-stat-row">
+          <span class="res-stat-label">Calculated Area:</span>
+          <span class="res-stat-val" id="res-area">28.00 sq.ft</span>
+        </div>
+        <div class="res-stat-row">
+          <span class="res-stat-label">Selected Brand:</span>
+          <span class="res-stat-val" id="res-brand-name">Modiguard Certified</span>
+        </div>
+        <div class="res-stat-row">
+          <span class="res-stat-label">Glass Tempering:</span>
+          <span class="res-stat-val" id="res-treatment">Full Thermal Toughening</span>
+        </div>
+        <div class="res-stat-row">
+          <span class="res-stat-label">Safety Compliance:</span>
+          <span class="res-stat-val" style="color:var(--forest);">✓ IS 2553 Compliant</span>
+        </div>
+
+        <div class="res-price-banner">
+          <div class="res-price-label">Estimated Factory Direct Price</div>
+          <div class="res-price-amount" id="res-price-range">₹4,200 – ₹5,300</div>
+          <div class="res-price-sub">Direct Vijay Nagar workshop rate (includes CNC edge polish)</div>
+        </div>
+
+        <a id="btn-wa-quote" class="btn-send-calc-wa" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.668-.699c.97.529 1.839.814 2.792.814 3.18 0 5.766-2.587 5.766-5.766.001-3.181-2.585-5.768-5.766-5.768zm0-1.672c4.103 0 7.438 3.335 7.438 7.438 0 4.103-3.335 7.438-7.438 7.438-1.258 0-2.435-.316-3.468-.868l-4.563 1.196 1.218-4.449c-.642-1.077-1.012-2.341-1.012-3.693-.001-4.103 3.334-7.438 7.437-7.438zm-1.895 4.542c-.097-.215-.2-.22-.293-.224-.076-.003-.163-.003-.25-.003-.087 0-.228.033-.347.163-.12.13-.456.446-.456 1.087s.467 1.261.532 1.348c.065.087.904 1.434 2.221 1.983.842.351 1.185.385 1.597.324.385-.057 1.195-.489 1.363-.961.168-.472.168-.876.118-.961-.05-.085-.184-.136-.385-.237s-1.195-.59-1.38-.656c-.185-.065-.32-.098-.456.098-.136.196-.525.656-.644.793-.119.136-.239.152-.44.051-.201-.101-.849-.313-1.617-.998-.598-.533-.998-1.192-1.117-1.396-.119-.204-.013-.314.088-.415.091-.091.201-.237.302-.355.101-.118.134-.199.201-.332.067-.133.033-.25-.017-.351s-.442-1.109-.619-1.503z"/></svg>
+          <span>Send Estimate to WhatsApp ↗</span>
+        </a>
+
+        <div class="calc-note-box">
+          💡 <strong>Need on-site laser measurement?</strong> Our team visits sites across Bhawarkuan, Vijay Nagar, Palasia, Nipania &amp; all Indore localities for exact measurement before fabrication.
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Educational Reference Table -->
+    <section class="guide-section">
+      <div style="margin-bottom:20px;">
+        <h2 class="serif" style="font-size:24px;font-weight:700;margin:0 0 6px;">
+          Standard Glass Thickness <span class="brand-hl">Reference Guide.</span>
+        </h2>
+        <p style="color:var(--mute);margin:0;font-size:13.5px;">
+          Indian Bureau of Standards (IS 2553) safety recommendations for architectural glass.
+        </p>
+      </div>
+
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Application</th>
+            <th>Recommended Thickness</th>
+            <th>Glass Brand</th>
+            <th>Purpose &amp; Strength</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Commercial &amp; Home Partitions</strong></td>
+            <td><span class="badge-thickness">10mm or 12mm Toughened</span></td>
+            <td>Modiguard / AIS</td>
+            <td>High acoustic barrier &amp; structural stability without shaking</td>
+          </tr>
+          <tr>
+            <td><strong>Shower Cubicles &amp; Doors</strong></td>
+            <td><span class="badge-thickness">10mm Toughened</span></td>
+            <td>Saint-Gobain</td>
+            <td>Thermal shock resistant, safe against hot steam &amp; impacts</td>
+          </tr>
+          <tr>
+            <td><strong>Balcony &amp; Staircase Railings</strong></td>
+            <td><span class="badge-thickness">12mm Toughened / 13.52mm Laminated</span></td>
+            <td>AIS / Modiguard</td>
+            <td>Withstands high horizontal crowd pressure &amp; balcony wind loads</td>
+          </tr>
+          <tr>
+            <td><strong>Wavy &amp; Vanity LED Mirrors</strong></td>
+            <td><span class="badge-thickness">5mm or 6mm High-Definition</span></td>
+            <td>Saint-Gobain Miralite</td>
+            <td>Zero green wave distortion, 100% true reflective reflection</td>
+          </tr>
+          <tr>
+            <td><strong>Dining &amp; Coffee Table Tops</strong></td>
+            <td><span class="badge-thickness">8mm, 10mm, 12mm Bevelled</span></td>
+            <td>Modiguard / AIS</td>
+            <td>Scratch-resistant with diamond-beveled smooth safe edges</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- Footer -->
+<!-- ==========================================================
+     FOOTER (Clean, Symmetrical, Perfectly Aligned)
+     ========================================================== -->
+<footer>
+  <div class="w">
+    <div class="footer-inner">
+      
+      <!-- Top Brand Row: Logo + Brand Name + Tagline -->
+      <div class="footer-brand-block">
+        <a href="index.html" class="footer-brand-logo">
+          <svg class="logo-cuboid" viewBox="0 0 32 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2L30 9.5V26.5L16 34L2 26.5V9.5L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 2V34M2 9.5L16 17.5L30 9.5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span class="footer-brand-title">ROYAL GLASS STUDIO</span>
+        </a>
+        <p class="footer-brand-desc">
+          Architectural Glass &amp; Mirror Fabricators · Vijay Nagar, Indore (Estd. 1998)
+        </p>
+      </div>
+
+      <!-- Navigation Links: Perfectly Centered & Symmetrical -->
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="calculator.html" class="footer-link">Glass Calculator</a>
+        <a href="contact.html" class="footer-link">Contact Us</a>
+        <a href="index.html#featured" class="footer-link">Our Work</a>
+        <a href="index.html#services" class="footer-link">Services</a>
+        <a href="index.html#process" class="footer-link">Process</a>
+        <a href="index.html#location" class="footer-link">Workshop</a>
+      </nav>
+
+      <!-- Clean Divider Line -->
+      <div class="footer-divider"></div>
+
+      <!-- Bottom Meta Row: Address & Copyright -->
+      <div class="footer-meta-row">
+        <div class="footer-address-text">
+          📍 42, AB Road, Scheme 54, Vijay Nagar, Indore 452010 (M.P.)
+        </div>
+        <div class="footer-copyright-text">
+          © 2026 Royal Glass Studio · Crafted by LW Era
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Sticky Bar -->
+<div class="mobile-sticky-bar">
+  <a class="mob-action" href="tel:+919876543210">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    <span>Call Shop</span>
+  </a>
+  <a class="mob-action wa" href="https://wa.me/919876543210?text=Hi%20Royal%20Glass%20Studio%2C%20I%20need%20a%20quote%20for%20glass%20work." target="_blank" rel="noopener">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.668-.699c.97.529 1.839.814 2.792.814 3.18 0 5.766-2.587 5.766-5.766.001-3.181-2.585-5.768-5.766-5.768zm0-1.672c4.103 0 7.438 3.335 7.438 7.438 0 4.103-3.335 7.438-7.438 7.438-1.258 0-2.435-.316-3.468-.868l-4.563 1.196 1.218-4.449c-.642-1.077-1.012-2.341-1.012-3.693-.001-4.103 3.334-7.438 7.437-7.438zm-1.895 4.542c-.097-.215-.2-.22-.293-.224-.076-.003-.163-.003-.25-.003-.087 0-.228.033-.347.163-.12.13-.456.446-.456 1.087s.467 1.261.532 1.348c.065.087.904 1.434 2.221 1.983.842.351 1.185.385 1.597.324.385-.057 1.195-.489 1.363-.961.168-.472.168-.876.118-.961-.05-.085-.184-.136-.385-.237s-1.195-.59-1.38-.656c-.185-.065-.32-.098-.456.098-.136.196-.525.656-.644.793-.119.136-.239.152-.44.051-.201-.101-.849-.313-1.617-.998-.598-.533-.998-1.192-1.117-1.396-.119-.204-.013-.314.088-.415.091-.091.201-.237.302-.355.101-.118.134-.199.201-.332.067-.133.033-.25-.017-.351s-.442-1.109-.619-1.503z"/></svg>
+    <span>WhatsApp Quote ↗</span>
+  </a>
+</div>
+
+<script>
+// Hamburger Drawer Toggle
+const hamburger = document.getElementById('hamburger-toggle');
+const drawer = document.getElementById('mobile-drawer');
+hamburger.addEventListener('click', () => { drawer.classList.toggle('open'); });
+function closeDrawer() { drawer.classList.remove('open'); }
+
+// State
+let currentApp = 'partition';
+let currentUnit = 'ft';
+
+const appConfig = {
+  partition: {
+    name: 'Office Partition',
+    thickness: '12mm Toughened',
+    treatment: 'Full Thermal Toughening',
+    rateMin: 155,
+    rateMax: 195,
+    defaultW: 7,
+    defaultH: 4
+  },
+  shower: {
+    name: 'Shower Enclosure',
+    thickness: '10mm Toughened',
+    treatment: 'Anti-Limescale Coated Toughened',
+    rateMin: 175,
+    rateMax: 220,
+    defaultW: 6,
+    defaultH: 3
+  },
+  railing: {
+    name: 'Balcony / Staircase Railing',
+    thickness: '12mm Toughened / 13.52mm Lam',
+    treatment: 'High-Impact Structural Balustrade',
+    rateMin: 190,
+    rateMax: 245,
+    defaultW: 10,
+    defaultH: 3
+  },
+  mirror: {
+    name: 'Wall / LED Backlit Mirror',
+    thickness: '5mm / 6mm Saint-Gobain Mirror',
+    treatment: 'High-Def Diamond Polished & Silver Coated',
+    rateMin: 140,
+    rateMax: 190,
+    defaultW: 4,
+    defaultH: 2.5
+  },
+  tabletop: {
+    name: 'Table Top Glass',
+    thickness: '10mm Bevelled Toughened',
+    treatment: 'Thermal Toughened with 1-inch Bevel Edge',
+    rateMin: 160,
+    rateMax: 210,
+    defaultW: 5,
+    defaultH: 3
+  },
+  window: {
+    name: 'Window Glazing',
+    thickness: '5mm / 8mm Float Glass',
+    treatment: 'Clear / Tinted Acoustic Glass',
+    rateMin: 95,
+    rateMax: 140,
+    defaultW: 4,
+    defaultH: 4
+  }
+};
+
+function selectApp(btn, appKey) {
+  document.querySelectorAll('.app-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentApp = appKey;
+  
+  // Set default dims
+  const cfg = appConfig[appKey];
+  let wVal = cfg.defaultW;
+  let hVal = cfg.defaultH;
+  
+  if (currentUnit === 'in') {
+    wVal = wVal * 12;
+    hVal = hVal * 12;
+  } else if (currentUnit === 'mm') {
+    wVal = Math.round(wVal * 304.8);
+    hVal = Math.round(hVal * 304.8);
+  }
+  
+  document.getElementById('dim-w').value = wVal;
+  document.getElementById('dim-h').value = hVal;
+  
+  calculate();
+}
+
+function setUnit(unit) {
+  const oldUnit = currentUnit;
+  currentUnit = unit;
+  
+  document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('unit-' + unit).classList.add('active');
+  
+  const wInput = document.getElementById('dim-w');
+  const hInput = document.getElementById('dim-h');
+  let w = parseFloat(wInput.value) || 0;
+  let h = parseFloat(hInput.value) || 0;
+  
+  // Convert current values to feet first
+  let wFt = w;
+  let hFt = h;
+  if (oldUnit === 'in') {
+    wFt = w / 12;
+    hFt = h / 12;
+  } else if (oldUnit === 'mm') {
+    wFt = w / 304.8;
+    hFt = h / 304.8;
+  }
+  
+  // Convert from feet to new unit
+  if (unit === 'ft') {
+    wInput.value = (Math.round(wFt * 10) / 10);
+    hInput.value = (Math.round(hFt * 10) / 10);
+    document.getElementById('label-w').textContent = 'Width (Feet)';
+    document.getElementById('label-h').textContent = 'Height (Feet)';
+    document.getElementById('tag-w').textContent = 'ft';
+    document.getElementById('tag-h').textContent = 'ft';
+    wInput.step = '0.5';
+    hInput.step = '0.5';
+  } else if (unit === 'in') {
+    wInput.value = Math.round(wFt * 12);
+    hInput.value = Math.round(hFt * 12);
+    document.getElementById('label-w').textContent = 'Width (Inches)';
+    document.getElementById('label-h').textContent = 'Height (Inches)';
+    document.getElementById('tag-w').textContent = 'in';
+    document.getElementById('tag-h').textContent = 'in';
+    wInput.step = '1';
+    hInput.step = '1';
+  } else if (unit === 'mm') {
+    wInput.value = Math.round(wFt * 304.8);
+    hInput.value = Math.round(hFt * 304.8);
+    document.getElementById('label-w').textContent = 'Width (MM)';
+    document.getElementById('label-h').textContent = 'Height (MM)';
+    document.getElementById('tag-w').textContent = 'mm';
+    document.getElementById('tag-h').textContent = 'mm';
+    wInput.step = '10';
+    hInput.step = '10';
+  }
+  
+  calculate();
+}
+
+function calculate() {
+  const cfg = appConfig[currentApp];
+  const w = parseFloat(document.getElementById('dim-w').value) || 0;
+  const h = parseFloat(document.getElementById('dim-h').value) || 0;
+  
+  let areaSqFt = 0;
+  if (currentUnit === 'ft') {
+    areaSqFt = w * h;
+  } else if (currentUnit === 'in') {
+    areaSqFt = (w * h) / 144;
+  } else if (currentUnit === 'mm') {
+    areaSqFt = (w * h) / 92903;
+  }
+  
+  areaSqFt = Math.max(0.1, areaSqFt);
+  
+  // Finish & Brand multipliers
+  const brandEl = document.getElementById('glass-brand');
+  const brandVal = brandEl.value;
+  const brandName = brandEl.options[brandEl.selectedIndex].text;
+  
+  const finishEl = document.getElementById('glass-finish');
+  const finishVal = finishEl.value;
+  
+  let multiplier = 1.0;
+  if (brandVal === 'saintgobain') multiplier += 0.08;
+  if (finishVal === 'fluted') multiplier += 0.25;
+  if (finishVal === 'frosted') multiplier += 0.12;
+  if (finishVal === 'extrawhite') multiplier += 0.30;
+  if (finishVal === 'tinted') multiplier += 0.15;
+  
+  const totalMin = Math.round(areaSqFt * cfg.rateMin * multiplier);
+  const totalMax = Math.round(areaSqFt * cfg.rateMax * multiplier);
+  
+  // Update DOM
+  document.getElementById('res-thickness').textContent = cfg.thickness;
+  document.getElementById('res-app-name').textContent = cfg.name;
+  document.getElementById('res-area').textContent = `${areaSqFt.toFixed(2)} sq.ft`;
+  document.getElementById('res-brand-name').textContent = brandName;
+  document.getElementById('res-treatment').textContent = cfg.treatment;
+  document.getElementById('res-price-range').textContent = `₹${totalMin.toLocaleString('en-IN')} – ₹${totalMax.toLocaleString('en-IN')}`;
+  
+  // Build WhatsApp inquiry link
+  const waMsg = `Hi Royal Glass Studio, I used your Glass Calculator:\n- Project: ${cfg.name}\n- Dimensions: ${w} x ${h} ${currentUnit} (${areaSqFt.toFixed(2)} sq.ft)\n- Recommended: ${cfg.thickness}\n- Brand: ${brandName}\n- Finish: ${finishEl.options[finishEl.selectedIndex].text}\n- Estimated Price: ₹${totalMin.toLocaleString('en-IN')} - ₹${totalMax.toLocaleString('en-IN')}\n\nPlease confirm final quote and measurement visit in Indore.`;
+  
+  document.getElementById('btn-wa-quote').href = `https://wa.me/919876543210?text=${encodeURIComponent(waMsg)}`;
+}
+
+// Initial calculation
+calculate();
+</script>
+
+</body>
+</html>
